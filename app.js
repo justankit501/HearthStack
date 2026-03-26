@@ -19,9 +19,8 @@ const passport = require("passport");
 const LocalStrategy = require("passport-local");
 const User = require("./models/user.js");
 
+const dbUrl = process.env.ATLASDB_URL;   
 
-
-const dbUrl = process.env.ATLASDB_URL;
 main()
 .then(() =>{
     console.log("connected to DB");
@@ -49,10 +48,9 @@ const store = MongoStore.create({
     touchAfter: 24 * 3600,
 });
 
-store.on("error", () => {
+store.on("error", (err) => {   
     console.log("ERROR in MONGOSESSION STORE", err);
 });
-
 
 const sessionOptions = {
     store,
@@ -69,7 +67,6 @@ const sessionOptions = {
 // app.get("/", (req, res) =>{
 //     res.send("Hii i am root");
 // });
-
 
 app.use(session(sessionOptions));
 app.use(flash());
